@@ -1,0 +1,6 @@
+{
+  "name": "The Logic & Dignity Trap",
+  "description": "A trilingual visual defense guide against weaponized necessary and sufficient conditions, with interactive logic diagrams and copyable counter-strategy scripts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

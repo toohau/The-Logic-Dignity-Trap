@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --color-brand-dark: #0B1120;
+  --color-brand-card: #131C31;
+  --color-brand-border: #1E293B;
+  --color-brand-accent: #38BDF8;
+  --color-brand-danger: #F43F5E;
+  --color-brand-safe: #10B981;
+  --color-brand-warning: #F59E0B;
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(19, 28, 49, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+  }
+  .diagram-node {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .diagram-node:hover {
+    transform: translateY(-3px);
+  }
+  .glow-danger {
+    box-shadow: 0 0 25px rgba(244, 63, 94, 0.15);
+  }
+  .glow-safe {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+  }
+  .tab-active {
+    background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+    color: white;
+    border-color: transparent;
+  }
+}

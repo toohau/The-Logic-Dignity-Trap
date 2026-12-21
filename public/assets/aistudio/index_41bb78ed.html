@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Logic & Dignity Trap | Visual Defense Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',
+                            card: '#131C31',
+                            border: '#1E293B',
+                            accent: '#38BDF8',
+                            danger: '#F43F5E',
+                            safe: '#10B981',
+                            warning: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F1F5F9;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(19, 28, 49, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .diagram-node {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .diagram-node:hover {
+            transform: translateY(-3px);
+        }
+        .glow-danger {
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.15);
+        }
+        .glow-safe {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Navigation / Toast Notification Container -->
+    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-emerald-500 text-slate-950 font-semibold px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span id="toast-msg">Script copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Language Toggle Bar -->
+    <div class="fixed top-4 left-4 sm:top-6 sm:left-6 z-40">
+        <div class="inline-flex bg-slate-900/90 backdrop-blur border border-slate-700 rounded-xl p-1 shadow-xl">
+            <button onclick="setLanguage('en')" id="lang-en" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950">EN</button>
+            <button onclick="setLanguage('bm')" id="lang-bm" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">BM</button>
+            <button onclick="setLanguage('tw')" id="lang-tw" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">繁中</button>
+        </div>
+    </div>
+
+    <!-- Header Hero Section -->
+    <header class="relative border-b border-slate-800/80 bg-gradient-to-b from-slate-900 to-[#0B1120] py-16 px-4 sm:px-6 lg:px-8 pt-24 sm:pt-20">
+        <div class="max-w-6xl mx-auto text-center">
+            <span data-i18n="heroBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20 mb-6">
+                Interactive Infographic & Counter-Strategy Directory
+            </span>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
+                <span data-i18n="heroTitle1">The</span> <span data-i18n="heroTitle2" class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Logic & Dignity</span> <span data-i18n="heroTitle3">Trap</span>
+            </h1>
+            <p data-i18n="heroDesc" class="max-w-3xl mx-auto text-lg text-slate-400 leading-relaxed mb-8">
+                A visual defense guide against weaponized <strong class="text-slate-200">necessary</strong> and <strong class="text-slate-200">sufficient conditions</strong>. Learn how attackers distort formal logic into degrading character judgments—and how to dismantle the trap in real time.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#visual-anatomy" data-i18n="ctaVisual" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition-all shadow-lg shadow-sky-500/20">
+                    Explore the Visual Diagrams
+                </a>
+                <a href="#counter-directory" data-i18n="ctaScripts" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold border border-slate-700 transition-all">
+                    Jump to Defense Scripts
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Two-Stage Trap Overview -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 data-i18n="sec1Title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">1. The Two Interlocking Stages</h2>
+            <p data-i18n="sec1Desc" class="text-slate-400 max-w-2xl mx-auto">Every degrading attack operates across two psychological layers. Breaking either layer breaks the trap.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 relative">
+            <!-- Stage 1 -->
+            <div class="glass-panel rounded-2xl p-8 glow-danger relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-rose-500/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span data-i18n="stage1Badge" class="text-xs font-bold uppercase tracking-widest text-rose-400 bg-rose-500/10 px-3 py-1 rounded-lg border border-rose-500/20">Stage 01</span>
+                    <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <h3 data-i18n="stage1Title" class="font-display text-xl font-bold text-white mb-3">The Logic Trap</h3>
+                <p data-i18n="stage1Desc" class="text-slate-300 text-sm leading-relaxed mb-4">
+                    The attacker takes a single isolated behavior, flaw, or circumstance and uses faulty induction to construct an absolute, rigid rule about your identity.
+                </p>
+                <div data-i18n="stage1Box" class="bg-slate-900/80 rounded-xl p-4 border border-slate-800 text-xs font-mono text-rose-300">
+                    "If you fail at [Task X] once &rarr; You ARE [Global Label Y]."
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="glass-panel rounded-2xl p-8 glow-safe relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span data-i18n="stage2Badge" class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20">Stage 02</span>
+                    <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 data-i18n="stage2Title" class="font-display text-xl font-bold text-white mb-3">The Dignity Trap</h3>
+                <p data-i18n="stage2Desc" class="text-slate-300 text-sm leading-relaxed mb-4">
+                    The attacker lures you into debating the flawed premise on their terms. By defending yourself against arbitrary criteria, you accept that your human dignity is <strong>conditional</strong> upon meeting their rules.
+                </p>
+                <div data-i18n="stage2Box" class="bg-slate-900/80 rounded-xl p-4 border border-slate-800 text-xs font-mono text-amber-300">
+                    Defense: Decouple worth from performance. Refuse the premise.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Interactive Visual Explainer (Necessary vs Sufficient Weaponization) -->
+    <section id="visual-anatomy" class="bg-slate-900/50 border-y border-slate-800/80 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 data-i18n="sec2Title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">2. Visual Logic Explainer</h2>
+                <p data-i18n="sec2Desc" class="text-slate-400 max-w-2xl mx-auto">Toggle between the two most common logical weapons to see how valid math/logic rules break down when applied to human beings.</p>
+            </div>
+
+            <!-- Toggle Controls -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="switchDiagram('sufficient')" id="btn-sufficient" data-i18n="btnSufficient" class="tab-active px-6 py-2.5 rounded-xl font-semibold text-sm border border-slate-700 transition-all">
+                    False Sufficient Condition
+                </button>
+                <button onclick="switchDiagram('necessary')" id="btn-necessary" data-i18n="btnNecessary" class="bg-slate-800 text-slate-300 hover:text-white px-6 py-2.5 rounded-xl font-semibold text-sm border border-slate-700 transition-all">
+                    Fabricated Necessary Condition
+                </button>
+            </div>
+
+            <!-- Diagram Container: False Sufficient Condition -->
+            <div id="diagram-sufficient" class="glass-panel rounded-2xl p-6 sm:p-10 transition-all">
+                <div class="grid lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span data-i18n="suffBadge" class="text-xs font-bold uppercase tracking-widest text-rose-400">Weapon Type A</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-2 mb-4"><span data-i18n="suffTitle">False Sufficient Condition</span><br><span data-i18n="suffSub" class="text-slate-400 text-lg font-normal">(Affirming the Consequent)</span></h3>
+                        <p data-i18n="suffDesc" class="text-slate-300 text-sm leading-relaxed mb-6">
+                            A single isolated event or mistake (<strong>A</strong>) is treated as <em>automatically guaranteeing</em> a permanent, global character flaw (<strong>B</strong>), erasing context and situational variance.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4">
+                                <div data-i18n="attackLabel" class="text-xs font-bold text-rose-400 uppercase mb-1">The Attack</div>
+                                <p data-i18n="suffAttack" class="text-sm text-white italic">"You missed the deadline once; therefore, you are completely unreliable."</p>
+                            </div>
+                            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
+                                <div data-i18n="realityLabel" class="text-xs font-bold text-emerald-400 uppercase mb-1">The Reality Check</div>
+                                <p data-i18n="suffReality" class="text-sm text-slate-200">Missing a deadline can be caused by scope creep, illness, unclear briefs, or a one-off error. One data point is <strong>never</strong> sufficient to prove a permanent identity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic SVG Flowchart -->
+                    <div class="bg-slate-950/90 rounded-2xl p-6 border border-slate-800 flex flex-col items-center justify-center">
+                        <div data-i18n="diagTitleA" class="text-xs text-slate-400 font-mono mb-6 uppercase tracking-wider">Logical Structure Diagram</div>
+                        <div class="flex flex-col items-center w-full max-w-sm gap-4">
+                            <div class="diagram-node w-full bg-slate-800 border border-slate-600 rounded-xl p-4 text-center">
+                                <div data-i18n="suffNodeALabel" class="text-xs text-sky-400 font-mono mb-1">EVENT (A)</div>
+                                <div data-i18n="suffNodeAText" class="font-semibold text-white">Isolated Mistake</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="h-8 w-0.5 bg-rose-500"></div>
+                                <span data-i18n="suffLeap" class="bg-rose-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider -my-2 z-10 shadow-lg">Invalid Leap</span>
+                                <svg class="w-5 h-5 text-rose-500 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <div class="diagram-node w-full bg-rose-950/60 border border-rose-500/60 rounded-xl p-4 text-center">
+                                <div data-i18n="suffNodeBLabel" class="text-xs text-rose-400 font-mono mb-1">FORCED CONCLUSION (B)</div>
+                                <div data-i18n="suffNodeBText" class="font-semibold text-white">"You Are Unreliable / Worthless"</div>
+                            </div>
+                        </div>
+                        <div data-i18n="suffCounter" class="mt-6 pt-4 border-t border-slate-800 w-full text-center text-xs text-emerald-400">
+                            Counter: Force Scope Reduction back to Event (A) only.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagram Container: Fabricated Necessary Condition -->
+            <div id="diagram-necessary" class="glass-panel rounded-2xl p-6 sm:p-10 hidden transition-all">
+                <div class="grid lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span data-i18n="necBadge" class="text-xs font-bold uppercase tracking-widest text-amber-400">Weapon Type B</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-2 mb-4"><span data-i18n="necTitle">Fabricated Necessary Condition</span><br><span data-i18n="necSub" class="text-slate-400 text-lg font-normal">(Gatekeeping Dignity)</span></h3>
+                        <p data-i18n="necDesc" class="text-slate-300 text-sm leading-relaxed mb-6">
+                            The attacker invents an arbitrary, often unattainable standard (<strong>X</strong>) and claims that <strong>X</strong> is strictly required before you deserve basic respect, trust, or dignity (<strong>Y</strong>).
+                        </p>
+                        <div class="space-y-4">
+                            <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
+                                <div data-i18n="attackLabel" class="text-xs font-bold text-amber-400 uppercase mb-1">The Attack</div>
+                                <p data-i18n="necAttack" class="text-sm text-white italic">"If you were truly committed/intelligent, you wouldn't need to ask questions or set boundaries."</p>
+                            </div>
+                            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
+                                <div data-i18n="realityLabel" class="text-xs font-bold text-emerald-400 uppercase mb-1">The Reality Check</div>
+                                <p data-i18n="necReality" class="text-sm text-slate-200">Asking questions and setting boundaries are signs of professional rigor and health. Basic respect is <strong>unconditional</strong>—it is not locked behind an arbitrary tollbooth.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Infographic SVG Flowchart -->
+                    <div class="bg-slate-950/90 rounded-2xl p-6 border border-slate-800 flex flex-col items-center justify-center">
+                        <div data-i18n="diagTitleB" class="text-xs text-slate-400 font-mono mb-6 uppercase tracking-wider">Gatekeeping Structure Diagram</div>
+                        <div class="flex flex-col items-center w-full max-w-sm gap-4">
+                            <div class="diagram-node w-full bg-amber-950/50 border border-amber-500/60 rounded-xl p-4 text-center">
+                                <div data-i18n="necNodeXLabel" class="text-xs text-amber-400 font-mono mb-1">ARBITRARY REQUIREMENT (X)</div>
+                                <div data-i18n="necNodeXText" class="font-semibold text-white">"No Boundaries / Zero Questions"</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="h-8 w-0.5 bg-amber-500"></div>
+                                <span data-i18n="necGate" class="bg-amber-500 text-slate-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider -my-2 z-10 shadow-lg">False Gatekeeper</span>
+                                <svg class="w-5 h-5 text-amber-500 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <div class="diagram-node w-full bg-slate-800 border border-slate-600 rounded-xl p-4 text-center">
+                                <div data-i18n="necNodeYLabel" class="text-xs text-emerald-400 font-mono mb-1">HELD HOSTAGE (Y)</div>
+                                <div data-i18n="necNodeYText" class="font-semibold text-white">Basic Respect & Competence</div>
+                            </div>
+                        </div>
+                        <div data-i18n="necCounter" class="mt-6 pt-4 border-t border-slate-800 w-full text-center text-xs text-emerald-400">
+                            Counter: Reject the tollbooth. Reset the boundary immediately.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Counter-Strategy Directory -->
+    <section id="counter-directory" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <h2 data-i18n="sec3Title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">3. Tactical Counter-Strategy Directory</h2>
+                <p data-i18n="sec3Desc" class="text-slate-400 text-sm">Click any script card to copy it instantly for real-world conversations or video scripts.</p>
+            </div>
+            <div class="flex gap-2">
+                <span data-i18n="sec3Badge" class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-300">5 Core Verbal Moves</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition-all group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="m1Badge" class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">Move 01</span>
+                        <span data-i18n="m1Tag" class="text-xs text-slate-500">Scope Reduction</span>
+                    </div>
+                    <h3 data-i18n="m1Title" class="font-display text-lg font-bold text-white mb-2">Expose the Inductive Leap</h3>
+                    <p data-i18n="m1Desc" class="text-xs text-slate-400 mb-4 leading-relaxed">Reject the global label and force the conversation strictly back to the specific, isolated behavior.</p>
+                    <div data-i18n="m1Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "Making an error on Tuesday's report is a specific workflow issue we can fix; it is not evidence of my overall character or competence."
+                    </div>
+                </div>
+                <button onclick="copyScript('m1Script')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 font-semibold text-xs border border-slate-700 hover:border-sky-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition-all group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="m2Badge" class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">Move 02</span>
+                        <span data-i18n="m2Tag" class="text-xs text-slate-500">Socratic Mirroring</span>
+                    </div>
+                    <h3 data-i18n="m2Title" class="font-display text-lg font-bold text-white mb-2">Dismantle Sufficient Conditions</h3>
+                    <p data-i18n="m2Desc" class="text-xs text-slate-400 mb-4 leading-relaxed">Use calm, non-defensive questions to make the attacker justify their leap in logic.</p>
+                    <div data-i18n="m2Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "You're jumping from one specific incident to a blanket statement about who I am. What concrete, representative evidence leads you to that conclusion?"
+                    </div>
+                </div>
+                <button onclick="copyScript('m2Script')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 font-semibold text-xs border border-slate-700 hover:border-sky-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition-all group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="m3Badge" class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">Move 03</span>
+                        <span data-i18n="m3Tag" class="text-xs text-slate-500">Boundary Reset</span>
+                    </div>
+                    <h3 data-i18n="m3Title" class="font-display text-lg font-bold text-white mb-2">Reject Necessary Conditions</h3>
+                    <p data-i18n="m3Desc" class="text-xs text-slate-400 mb-4 leading-relaxed">Refuse to accept their invented prerequisites for respectful treatment.</p>
+                    <div data-i18n="m3Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "We can discuss the project requirements directly, but basic respect isn't conditional on agreeing with your framing."
+                    </div>
+                </div>
+                <button onclick="copyScript('m3Script')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 font-semibold text-xs border border-slate-700 hover:border-sky-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition-all group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="m4Badge" class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded">Move 04</span>
+                        <span data-i18n="m4Tag" class="text-xs text-slate-500">GRIT Framework</span>
+                    </div>
+                    <h3 data-i18n="m4Title" class="font-display text-lg font-bold text-white mb-2">Restate & Inquire Intent</h3>
+                    <p data-i18n="m4Desc" class="text-xs text-slate-400 mb-4 leading-relaxed">Restate the comment neutrally and place the cognitive burden back on the attacker.</p>
+                    <div data-i18n="m4Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "To be clear, you're saying that because of this one issue, I'm completely unreliable. Was your intention to solve the problem, or to make a personal attack?"
+                    </div>
+                </div>
+                <button onclick="copyScript('m4Script')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-400 font-semibold text-xs border border-slate-700 hover:border-sky-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition-all group md:col-span-2 lg:col-span-2">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="m5Badge" class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">Move 05</span>
+                        <span data-i18n="m5Tag" class="text-xs text-slate-500">Non-Defensive Disengagement</span>
+                    </div>
+                    <h3 data-i18n="m5Title" class="font-display text-lg font-bold text-white mb-2">The "Broken Record" Boundary</h3>
+                    <p data-i18n="m5Desc" class="text-xs text-slate-400 mb-4 leading-relaxed">When an attacker operates in bad faith (moving goalposts or using ad hominem insults), completely refuse to play defense.</p>
+                    <div data-i18n="m5Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "I don't agree with that characterization of me, and I'm not debating my worth. Let me know when you're ready to discuss the actual issue."
+                    </div>
+                </div>
+                <button onclick="copyScript('m5Script')" class="w-full py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 font-semibold text-xs border border-emerald-500/30 hover:border-emerald-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Holiday Survival Guide (Family & Relative Attacks) -->
+    <section id="holiday-guide" class="bg-slate-900/40 border-t border-slate-800/80 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span data-i18n="holBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-4">
+                    Festive Season Survival Guide
+                </span>
+                <h2 data-i18n="sec4Title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">4. Top 3 Family & Relative Holiday Attacks</h2>
+                <p data-i18n="sec4Desc" class="text-slate-400 max-w-2xl mx-auto text-sm">During festive gatherings, relatives often weaponize arbitrary life timelines and obedience as necessary conditions for love and respect.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Case 1 -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-amber-500/20 hover:border-amber-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span data-i18n="f1Badge" class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">Case 01</span>
+                            <span data-i18n="f1Tag" class="text-[11px] text-rose-400 font-semibold">False Necessary Condition</span>
+                        </div>
+                        <h3 data-i18n="f1Title" class="font-display text-lg font-bold text-white mb-2">The Life-Timeline Gatekeeper</h3>
+                        <p data-i18n="f1Attack" class="text-xs text-rose-300 italic bg-rose-500/10 border border-rose-500/20 rounded-lg p-3 mb-3">
+                            "Still not married / earning enough / buying a house? How can you be truly happy or successful?"
+                        </p>
+                        <p data-i18n="f1Why" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Treats an arbitrary milestone (marriage, salary, property) as strictly required for a worthy life, ignoring individual fulfillment and timing.
+                        </p>
+                        <div data-i18n="f1Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                            "Everyone's timeline and definition of a good life look different. I'm really happy with where I'm headed—how have you been keeping lately?"
+                        </div>
+                    </div>
+                    <button onclick="copyScript('f1Script')" class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-xs border border-amber-500/30 hover:border-amber-400 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span data-i18n="copyBtn">Copy Script</span>
+                    </button>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-amber-500/20 hover:border-amber-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span data-i18n="f2Badge" class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">Case 02</span>
+                            <span data-i18n="f2Tag" class="text-[11px] text-rose-400 font-semibold">False Sufficient Condition</span>
+                        </div>
+                        <h3 data-i18n="f2Title" class="font-display text-lg font-bold text-white mb-2">Weaponized Filial Piety / Loyalty</h3>
+                        <p data-i18n="f2Attack" class="text-xs text-rose-300 italic bg-rose-500/10 border border-rose-500/20 rounded-lg p-3 mb-3">
+                            "If you set boundaries or disagree, you're ungrateful, selfish, and don't care about this family."
+                        </p>
+                        <p data-i18n="f2Why" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Equates having personal boundaries with a total lack of love or gratitude, turning healthy self-care into a moral failure.
+                        </p>
+                        <div data-i18n="f2Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                            "Caring about family doesn't mean having zero personal boundaries. I love you all, and I'm still choosing to handle this my way."
+                        </div>
+                    </div>
+                    <button onclick="copyScript('f2Script')" class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-xs border border-amber-500/30 hover:border-amber-400 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span data-i18n="copyBtn">Copy Script</span>
+                    </button>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-amber-500/20 hover:border-amber-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span data-i18n="f3Badge" class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">Case 03</span>
+                            <span data-i18n="f3Tag" class="text-[11px] text-rose-400 font-semibold">Invalidation & Labeling</span>
+                        </div>
+                        <h3 data-i18n="f3Title" class="font-display text-lg font-bold text-white mb-2">The "Just Joking" Dismissal</h3>
+                        <p data-i18n="f3Attack" class="text-xs text-rose-300 italic bg-rose-500/10 border border-rose-500/20 rounded-lg p-3 mb-3">
+                            "We're only teasing! Don't be so overly sensitive and ruin the holiday mood."
+                        </p>
+                        <p data-i18n="f3Why" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                            Uses your emotional reaction as a sufficient condition to invalidate their rude comment, shifting blame onto you.
+                        </p>
+                        <div data-i18n="f3Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                            "I enjoy a good joke, as long as it isn't at my expense. Let's keep things fun and respectful for everyone."
+                        </div>
+                    </div>
+                    <button onclick="copyScript('f3Script')" class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-semibold text-xs border border-amber-500/30 hover:border-amber-400 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span data-i18n="copyBtn">Copy Script</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Top 3 Universal Fallacy Attacks Across All Cases -->
+    <section id="top-fallacies" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/80">
+        <div class="text-center mb-12">
+            <span data-i18n="falBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-rose-500/10 text-rose-400 border border-rose-500/20 mb-4">
+                Cross-Case Meta Analysis
+            </span>
+            <h2 data-i18n="sec5Title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">5. Top 3 Universal Fallacy Attacks</h2>
+            <p data-i18n="sec5Desc" class="text-slate-400 max-w-2xl mx-auto text-sm">Whether in the boardroom or at the holiday dinner table, every trap in this guide relies on these three core logical fallacies.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Fallacy 1 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-rose-500/20 hover:border-rose-500/50 transition-all">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="fal1Badge" class="text-xs font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded">Fallacy #1</span>
+                        <span data-i18n="fal1Tag" class="text-[11px] text-slate-400 font-semibold">Overgeneralization</span>
+                    </div>
+                    <h3 data-i18n="fal1Title" class="font-display text-lg font-bold text-white mb-2">Hasty Generalization & Labeling</h3>
+                    <p data-i18n="fal1Where" class="text-xs text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-lg p-3 mb-3">
+                        <strong>Seen in:</strong> Missed deadlines ("you're unreliable"), setting boundaries ("you're ungrateful").
+                    </p>
+                    <p data-i18n="fal1Why" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                        Extrapolates a permanent, universal law about your entire character from a single isolated event or reaction.
+                    </p>
+                    <div data-i18n="fal1Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "One isolated moment doesn't define who I am as a person. Let's talk about the specific situation instead of using blanket labels."
+                    </div>
+                </div>
+                <button onclick="copyScript('fal1Script')" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-slate-950 text-rose-400 font-semibold text-xs border border-rose-500/30 hover:border-rose-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Fallacy 2 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-rose-500/20 hover:border-rose-500/50 transition-all">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="fal2Badge" class="text-xs font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded">Fallacy #2</span>
+                        <span data-i18n="fal2Tag" class="text-[11px] text-slate-400 font-semibold">Conditional Rigidity</span>
+                    </div>
+                    <h3 data-i18n="fal2Title" class="font-display text-lg font-bold text-white mb-2">Affirming the Consequent (False Cause)</h3>
+                    <p data-i18n="fal2Where" class="text-xs text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-lg p-3 mb-3">
+                        <strong>Seen in:</strong> Asking questions ("you're incompetent"), life timelines ("no house = unhappy").
+                    </p>
+                    <p data-i18n="fal2Why" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                        Assumes only one rigid symptom or milestone proves worth or failure, ignoring all alternative causes and valid paths.
+                    </p>
+                    <div data-i18n="fal2Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "That's only one narrow metric, not the whole picture. There are many valid ways to handle this without fitting your exact checklist."
+                    </div>
+                </div>
+                <button onclick="copyScript('fal2Script')" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-slate-950 text-rose-400 font-semibold text-xs border border-rose-500/30 hover:border-rose-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Fallacy 3 -->
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between border-rose-500/20 hover:border-rose-500/50 transition-all">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span data-i18n="fal3Badge" class="text-xs font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded">Fallacy #3</span>
+                        <span data-i18n="fal3Tag" class="text-[11px] text-slate-400 font-semibold">Character Attack</span>
+                    </div>
+                    <h3 data-i18n="fal3Title" class="font-display text-lg font-bold text-white mb-2">Ad Hominem & Invalidation</h3>
+                    <p data-i18n="fal3Where" class="text-xs text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-lg p-3 mb-3">
+                        <strong>Seen in:</strong> "Just joking / too sensitive", moving goalposts ("it was just luck").
+                    </p>
+                    <p data-i18n="fal3Why" class="text-xs text-slate-400 mb-4 leading-relaxed">
+                        Attacks your emotional maturity or personal traits to dodge accountability and dismiss the actual substance of your boundary.
+                    </p>
+                    <div data-i18n="fal3Script" class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 italic mb-5">
+                        "Calling me sensitive doesn't address the comment itself. Let's stay focused on the behavior and keep the conversation respectful."
+                    </div>
+                </div>
+                <button onclick="copyScript('fal3Script')" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-slate-950 text-rose-400 font-semibold text-xs border border-rose-500/30 hover:border-rose-400 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span data-i18n="copyBtn">Copy Script</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-10 text-center text-slate-500 text-xs">
+        <p data-i18n="footerText">Creative Direction & Visual Architecture for <strong class="text-slate-400">The Logic & Dignity Trap</strong></p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        let currentLang = 'en';
+
+        const i18n = {
+            en: {
+                heroBadge: 'Interactive Infographic & Counter-Strategy Directory',
+                heroTitle1: 'The',
+                heroTitle2: 'Logic & Dignity',
+                heroTitle3: 'Trap',
+                heroDesc: 'A visual defense guide against weaponized <strong class="text-slate-200">necessary</strong> and <strong class="text-slate-200">sufficient conditions</strong>. Learn how attackers distort formal logic into degrading character judgments—and how to dismantle the trap in real time.',
+                ctaVisual: 'Explore the Visual Diagrams',
+                ctaScripts: 'Jump to Defense Scripts',
+                sec1Title: '1. The Two Interlocking Stages',
+                sec1Desc: 'Every degrading attack operates across two psychological layers. Breaking either layer breaks the trap.',
+                stage1Badge: 'Stage 01',
+                stage1Title: 'The Logic Trap',
+                stage1Desc: 'The attacker takes a single isolated behavior, flaw, or circumstance and uses faulty induction to construct an absolute, rigid rule about your identity.',
+                stage1Box: '"If you fail at [Task X] once → You ARE [Global Label Y]."',
+                stage2Badge: 'Stage 02',
+                stage2Title: 'The Dignity Trap',
+                stage2Desc: 'The attacker lures you into debating the flawed premise on their terms. By defending yourself against arbitrary criteria, you accept that your human dignity is <strong>conditional</strong> upon meeting their rules.',
+                stage2Box: 'Defense: Decouple worth from performance. Refuse the premise.',
+                sec2Title: '2. Visual Logic Explainer',
+                sec2Desc: 'Toggle between the two most common logical weapons to see how valid math/logic rules break down when applied to human beings.',
+                btnSufficient: 'False Sufficient Condition',
+                btnNecessary: 'Fabricated Necessary Condition',
+                suffBadge: 'Weapon Type A',
+                suffTitle: 'False Sufficient Condition',
+                suffSub: '(Affirming the Consequent)',
+                suffDesc: 'A single isolated event or mistake (<strong>A</strong>) is treated as <em>automatically guaranteeing</em> a permanent, global character flaw (<strong>B</strong>), erasing context and situational variance.',
+                attackLabel: 'The Attack',
+                realityLabel: 'The Reality Check',
+                suffAttack: '"You missed the deadline once; therefore, you are completely unreliable."',
+                suffReality: 'Missing a deadline can be caused by scope creep, illness, unclear briefs, or a one-off error. One data point is <strong>never</strong> sufficient to prove a permanent identity.',
+                diagTitleA: 'Logical Structure Diagram',
+                suffNodeALabel: 'EVENT (A)',
+                suffNodeAText: 'Isolated Mistake',
+                suffLeap: 'Invalid Leap',
+                suffNodeBLabel: 'FORCED CONCLUSION (B)',
+                suffNodeBText: '"You Are Unreliable / Worthless"',
+                suffCounter: 'Counter: Force Scope Reduction back to Event (A) only.',
+                necBadge: 'Weapon Type B',
+                necTitle: 'Fabricated Necessary Condition',
+                necSub: '(Gatekeeping Dignity)',
+                necDesc: 'The attacker invents an arbitrary, often unattainable standard (<strong>X</strong>) and claims that <strong>X</strong> is strictly required before you deserve basic respect, trust, or dignity (<strong>Y</strong>).',
+                necAttack: '"If you were truly committed/intelligent, you wouldn\'t need to ask questions or set boundaries."',
+                necReality: 'Asking questions and setting boundaries are signs of professional rigor and health. Basic respect is <strong>unconditional</strong>—it is not locked behind an arbitrary tollbooth.',
+                diagTitleB: 'Gatekeeping Structure Diagram',
+                necNodeXLabel: 'ARBITRARY REQUIREMENT (X)',
+                necNodeXText: '"No Boundaries / Zero Questions"',
+                necGate: 'False Gatekeeper',
+                necNodeYLabel: 'HELD HOSTAGE (Y)',
+                necNodeYText: 'Basic Respect & Competence',
+                necCounter: 'Counter: Reject the tollbooth. Reset the boundary immediately.',
+                sec3Title: '3. Tactical Counter-Strategy Directory',
+                sec3Desc: 'Click any script card to copy it instantly for real-world conversations or video scripts.',
+                sec3Badge: '5 Core Verbal Moves',
+                m1Badge: 'Move 01', m1Tag: 'Scope Reduction', m1Title: 'Expose the Inductive Leap',
+                m1Desc: 'Reject the global label and force the conversation strictly back to the specific, isolated behavior.',
+                m1Script: '"Making an error on Tuesday\'s report is a specific workflow issue we can fix; it is not evidence of my overall character or competence."',
+                m2Badge: 'Move 02', m2Tag: 'Socratic Mirroring', m2Title: 'Dismantle Sufficient Conditions',
+                m2Desc: 'Use calm, non-defensive questions to make the attacker justify their leap in logic.',
+                m2Script: '"You\'re jumping from one specific incident to a blanket statement about who I am. What concrete, representative evidence leads you to that conclusion?"',
+                m3Badge: 'Move 03', m3Tag: 'Boundary Reset', m3Title: 'Reject Necessary Conditions',
+                m3Desc: 'Refuse to accept their invented prerequisites for respectful treatment.',
+                m3Script: '"We can discuss the project requirements directly, but basic respect isn\'t conditional on agreeing with your framing."',
+                m4Badge: 'Move 04', m4Tag: 'GRIT Framework', m4Title: 'Restate & Inquire Intent',
+                m4Desc: 'Restate the comment neutrally and place the cognitive burden back on the attacker.',
+                m4Script: '"To be clear, you\'re saying that because of this one issue, I\'m completely unreliable. Was your intention to solve the problem, or to make a personal attack?"',
+                m5Badge: 'Move 05', m5Tag: 'Non-Defensive Disengagement', m5Title: 'The "Broken Record" Boundary',
+                m5Desc: 'When an attacker operates in bad faith (moving goalposts or using ad hominem insults), completely refuse to play defense.',
+                m5Script: '"I don\'t agree with that characterization of me, and I\'m not debating my worth. Let me know when you\'re ready to discuss the actual issue."',
+                holBadge: 'Festive Season Survival Guide',
+                sec4Title: '4. Top 3 Family & Relative Holiday Attacks',
+                sec4Desc: 'During festive gatherings, relatives often weaponize arbitrary life timelines and obedience as necessary conditions for love and respect.',
+                f1Badge: 'Case 01', f1Tag: 'False Necessary Condition', f1Title: 'The Life-Timeline Gatekeeper',
+                f1Attack: '"Still not married / earning enough / buying a house? How can you be truly happy or successful?"',
+                f1Why: 'Treats an arbitrary milestone (marriage, salary, property) as strictly required for a worthy life, ignoring individual fulfillment and timing.',
+                f1Script: '"Everyone\'s timeline and definition of a good life look different. I\'m really happy with where I\'m headed—how have you been keeping lately?"',
+                f2Badge: 'Case 02', f2Tag: 'False Sufficient Condition', f2Title: 'Weaponized Filial Piety / Loyalty',
+                f2Attack: '"If you set boundaries or disagree, you\'re ungrateful, selfish, and don\'t care about this family."',
+                f2Why: 'Equates having personal boundaries with a total lack of love or gratitude, turning healthy self-care into a moral failure.',
+                f2Script: '"Caring about family doesn\'t mean having zero personal boundaries. I love you all, and I\'m still choosing to handle this my way."',
+                f3Badge: 'Case 03', f3Tag: 'Invalidation & Labeling', f3Title: 'The "Just Joking" Dismissal',
+                f3Attack: '"We\'re only teasing! Don\'t be so overly sensitive and ruin the holiday mood."',
+                f3Why: 'Uses your emotional reaction as a sufficient condition to invalidate their rude comment, shifting blame onto you.',
+                f3Script: '"I enjoy a good joke, as long as it isn\'t at my expense. Let\'s keep things fun and respectful for everyone."',
+                falBadge: 'Cross-Case Meta Analysis',
+                sec5Title: '5. Top 3 Universal Fallacy Attacks',
+                sec5Desc: 'Whether in the boardroom or at the holiday dinner table, every trap in this guide relies on these three core logical fallacies.',
+                fal1Badge: 'Fallacy #1', fal1Tag: 'Overgeneralization', fal1Title: 'Hasty Generalization & Labeling',
+                fal1Where: '<strong>Seen in:</strong> Missed deadlines ("you\'re unreliable"), setting boundaries ("you\'re ungrateful").',
+                fal1Why: 'Extrapolates a permanent, universal law about your entire character from a single isolated event or reaction.',
+                fal1Script: '"One isolated moment doesn\'t define who I am as a person. Let\'s talk about the specific situation instead of using blanket labels."',
+                fal2Badge: 'Fallacy #2', fal2Tag: 'Conditional Rigidity', fal2Title: 'Affirming the Consequent (False Cause)',
+                fal2Where: '<strong>Seen in:</strong> Asking questions ("you\'re incompetent"), life timelines ("no house = unhappy").',
+                fal2Why: 'Assumes only one rigid symptom or milestone proves worth or failure, ignoring all alternative causes and valid paths.',
+                fal2Script: '"That\'s only one narrow metric, not the whole picture. There are many valid ways to handle this without fitting your exact checklist."',
+                fal3Badge: 'Fallacy #3', fal3Tag: 'Character Attack', fal3Title: 'Ad Hominem & Invalidation',
+                fal3Where: '<strong>Seen in:</strong> "Just joking / too sensitive", moving goalposts ("it was just luck").',
+                fal3Why: 'Attacks your emotional maturity or personal traits to dodge accountability and dismiss the actual substance of your boundary.',
+                fal3Script: '"Calling me sensitive doesn\'t address the comment itself. Let\'s stay focused on the behavior and keep the conversation respectful."',
+                copyBtn: 'Copy Script',
+                toastCopied: 'Counter-strategy script copied!',
+                footerText: 'Creative Direction & Visual Architecture for <strong class="text-slate-400">The Logic & Dignity Trap</strong>'
+            },
+            bm: {
+                heroBadge: 'Infografik Interaktif & Direktori Strategi Balas',
+                heroTitle1: 'Perangkap',
+                heroTitle2: 'Logik & Maruah',
+                heroTitle3: 'Diri',
+                heroDesc: 'Panduan pertahanan visual terhadap penyalahgunaan <strong class="text-slate-200">syarat perlu</strong> dan <strong class="text-slate-200">syarat cukup</strong>. Fahami bagaimana penyerang memesongkan logik menjadi serangan peribadi—dan cara merungkai perangkap ini secara serta-merta.',
+                ctaVisual: 'Lihat Rajah Visual',
+                ctaScripts: 'Terus ke Skrip Pertahanan',
+                sec1Title: '1. Dua Peringkat Yang Saling Berkait',
+                sec1Desc: 'Setiap serangan yang menjatuhkan maruah beroperasi melalui dua lapisan psikologi. Mematahkan salah satu lapisan akan merungkai perangkap.',
+                stage1Badge: 'Peringkat 01',
+                stage1Title: 'Perangkap Logik',
+                stage1Desc: 'Penyerang mengambil satu kesilapan atau situasi terpencil dan menggunakan induksi yang salah untuk membina hukuman mutlak tentang identiti anda.',
+                stage1Box: '"Jika anda gagal [Tugas X] sekali → Anda ADALAH [Label Negatif Y]."',
+                stage2Badge: 'Peringkat 02',
+                stage2Title: 'Perangkap Maruah',
+                stage2Desc: 'Penyerang memancing anda untuk berdebat mengikut syarat mereka. Dengan mempertahankan diri daripada kriteria rekaan tersebut, anda secara tidak sedar menerima bahawa maruah anda adalah <strong>bersyarat</strong>.',
+                stage2Box: 'Pertahanan: Pisahkan nilai diri daripada prestasi. Tolak premis tersebut.',
+                sec2Title: '2. Penerang Logik Visual',
+                sec2Desc: 'Tukar antara dua senjata logik yang paling kerap digunakan untuk melihat bagaimana aturan logik rosak apabila dipaksa ke atas manusia.',
+                btnSufficient: 'Syarat Cukup Palsu',
+                btnNecessary: 'Syarat Perlu Rekaan',
+                suffBadge: 'Senjata Jenis A',
+                suffTitle: 'Syarat Cukup Palsu',
+                suffSub: '(Affirming the Consequent)',
+                suffDesc: 'Satu kejadian atau kesilapan terpencil (<strong>A</strong>) dianggap <em>menjamin secara automatik</em> kecacatan watak kekal (<strong>B</strong>), sambil memadamkan konteks dan faktor situasi.',
+                attackLabel: 'Serangan',
+                realityLabel: 'Semakan Realiti',
+                suffAttack: '"Anda terlepas tarikh akhir sekali; oleh itu, anda langsung tidak boleh dipercayai."',
+                suffReality: 'Kelewatan boleh berpunca daripada perubahan skop, keuzuran, arahan tidak jelas, atau kesilapan sekali sahaja. Satu data <strong>tidak pernah</strong> cukup untuk membuktikan identiti kekal.',
+                diagTitleA: 'Rajah Struktur Logik',
+                suffNodeALabel: 'PERISTIWA (A)',
+                suffNodeAText: 'Kesilapan Terpencil',
+                suffLeap: 'Lompatan Tidak Sah',
+                suffNodeBLabel: 'KESIMPULAN PAKSAAN (B)',
+                suffNodeBText: '"Anda Tidak Boleh Dipercayai"',
+                suffCounter: 'Balasan: Kecilkan semula skop kepada Peristiwa (A) sahaja.',
+                necBadge: 'Senjata Jenis B',
+                necTitle: 'Syarat Perlu Rekaan',
+                necSub: '(Menyekat Maruah)',
+                necDesc: 'Penyerang mereka standard yang tidak munasabah (<strong>X</strong>) dan mendakwa <strong>X</strong> wajib dipenuhi sebelum anda layak mendapat rasa hormat atau maruah asas (<strong>Y</strong>).',
+                necAttack: '"Jika anda benar-benar komited atau bijak, anda tidak perlu bertanya soalan atau meletakkan sempadan."',
+                necReality: 'Bertanya soalan dan menetapkan sempadan adalah tanda kematangan profesional. Hormat asas adalah <strong>tanpa syarat</strong>—bukan di belakang tol rekaan.',
+                diagTitleB: 'Rajah Struktur Sekatan',
+                necNodeXLabel: 'SYARAT REKAAN (X)',
+                necNodeXText: '"Tiada Sempadan / Tiada Soalan"',
+                necGate: 'Penjaga Pintu Palsu',
+                necNodeYLabel: 'DITAHAN SEBAGAI TEBUSAN (Y)',
+                necNodeYText: 'Hormat Asas & Kecekapan',
+                necCounter: 'Balasan: Tolak syarat rekaan. Tetapkan semula sempadan segera.',
+                sec3Title: '3. Direktori Strategi Balas Taktikal',
+                sec3Desc: 'Klik mana-mana kad skrip untuk menyalinnya serta-merta bagi kegunaan perbualan sebenar atau skrip video.',
+                sec3Badge: '5 Langkah Lisan Utama',
+                m1Badge: 'Langkah 01', m1Tag: 'Pengurangan Skop', m1Title: 'Dedahkan Lompatan Induksi',
+                m1Desc: 'Tolak label umum dan paksa perbualan kembali kepada tingkah laku spesifik yang terpencil sahaja.',
+                m1Script: '"Kesilapan pada laporan hari Selasa adalah isu aliran kerja spesifik yang boleh kita baiki; ia bukan bukti keseluruhan watak atau keupayaan saya."',
+                m2Badge: 'Langkah 02', m2Tag: 'Cerminan Sokratik', m2Title: 'Rungkai Syarat Cukup',
+                m2Desc: 'Gunakan soalan tenang tanpa bersikap defensif supaya penyerang terpaksa menjustifikasi lompatan logik mereka.',
+                m2Script: '"Anda melompat daripada satu insiden spesifik kepada kenyataan umum tentang siapa saya. Apakah bukti konkrit dan menyeluruh yang membawa anda kepada kesimpulan itu?"',
+                m3Badge: 'Langkah 03', m3Tag: 'Penetapan Sempadan', m3Title: 'Tolak Syarat Perlu',
+                m3Desc: 'Enggan menerima syarat rekaan mereka untuk layanan yang hormat.',
+                m3Script: '"Kita boleh bincangkan keperluan projek secara terus, tetapi rasa hormat asas tidak bergantung kepada persetujuan saya dengan cara anda membingkaikannya."',
+                m4Badge: 'Langkah 04', m4Tag: 'Rangka Kerja GRIT', m4Title: 'Nyatakan Semula & Tanya Niat',
+                m4Desc: 'Nyatakan semula komen secara neutral dan pulangkan beban kognitif kepada penyerang.',
+                m4Script: '"Untuk lebih jelas, anda mengatakan bahawa disebabkan satu isu ini, saya langsung tidak boleh dipercayai. Adakah niat anda untuk menyelesaikan masalah, atau membuat serangan peribadi?"',
+                m5Badge: 'Langkah 05', m5Tag: 'Pengunduran Tanpa Defensif', m5Title: 'Sempadan "Rekod Rosak"',
+                m5Desc: 'Apabila penyerang berniat buruk (mengubah tiang gol atau menghina peribadi), enggan bermain permainan pertahanan.',
+                m5Script: '"Saya tidak bersetuju dengan gambaran itu terhadap saya, dan saya tidak akan berdebat tentang nilai diri saya. Beritahu saya bila anda sudah bersedia membincangkan isu sebenar."',
+                holBadge: 'Panduan Bertahan Musim Perayaan',
+                sec4Title: '4. 3 Serangan Utama Keluarga & Saudara-Mara',
+                sec4Desc: 'Semasa perjumpaan hari raya, saudara-mara kerap menggunakan garis masa hidup rekaan dan ketaatan mutlak sebagai syarat untuk kasih sayang dan rasa hormat.',
+                f1Badge: 'Kes 01', f1Tag: 'Syarat Perlu Palsu', f1Title: 'Penjaga Garis Masa Hidup',
+                f1Attack: '"Belum kahwin lagi / gaji tak cukup / belum beli rumah? Macam mana nak bahagia atau berjaya?"',
+                f1Why: 'Menganggap pencapaian tertentu (kahwin, gaji, rumah) sebagai syarat wajib untuk hidup yang bermakna, sambil mengabaikan kebahagiaan peribadi.',
+                f1Script: '"Garis masa dan definisi bahagia setiap orang berbeza. Saya gembira dengan perjalanan saya sekarang—apa khabar makcik/pakcik pula kebelakangan ini?"',
+                f2Badge: 'Kes 02', f2Tag: 'Syarat Cukup Palsu', f2Title: 'Mempergunakan Nilai Taat & Hormat',
+                f2Attack: '"Kalau kau letak sempadan atau tak setuju, maksudnya kau anak derhaka, pentingkan diri dan tak sayang keluarga."',
+                f2Why: 'Menyamakan sempadan diri yang sihat dengan ketiadaan kasih sayang atau rasa terima kasih, menjadikan penjagaan diri sebagai kesalahan moral.',
+                f2Script: '"Menyayangi keluarga tidak bermakna saya tidak boleh ada sempadan peribadi. Saya tetap sayang semua, dan saya memilih untuk menguruskan perkara ini dengan cara saya."',
+                f3Badge: 'Kes 03', f3Tag: 'Penafian & Pelabelan', f3Title: 'Alasan "Gurau Sahaja"',
+                f3Attack: '"Kami gurau sahaja pun! Janganlah sensitif sangat sampai rosakkan suasana raya."',
+                f3Why: 'Menggunakan reaksi emosi anda sebagai bukti untuk menolak kesilapan komen kasar mereka, dan memindahkan kesalahan kepada anda.',
+                f3Script: '"Saya suka bergurau, asalkan bukan dengan merendahkan saya. Jom kita kekalkan suasana yang seronok dan saling menghormati untuk semua."',
+                falBadge: 'Analisis Meta Merentas Kes',
+                sec5Title: '5. 3 Serangan Falasi Utama Dalam Semua Kes',
+                sec5Desc: 'Sama ada di bilik mesyuarat atau meja makan hari raya, setiap perangkap dalam panduan ini bergantung pada tiga falasi logik teras ini.',
+                fal1Badge: 'Falasi #1', fal1Tag: 'Generalisasi Melampau', fal1Title: 'Generalisasi Terburu-buru & Pelabelan',
+                fal1Where: '<strong>Dilihat dalam:</strong> Terlepas tarikh akhir ("tak boleh dipercayai"), letak sempadan ("anak derhaka").',
+                fal1Why: 'Membuat kesimpulan mutlak dan kekal tentang keseluruhan watak anda hanya daripada satu peristiwa terpencil.',
+                fal1Script: '"Satu insiden terpencil tidak mendefinisikan siapa saya. Mari bincangkan situasi spesifik ini tanpa menggunakan label umum."',
+                fal2Badge: 'Falasi #2', fal2Tag: 'Syarat Rigid', fal2Title: 'Affirming the Consequent (Sebab Palsu)',
+                fal2Where: '<strong>Dilihat dalam:</strong> Bertanya soalan ("tidak cekap"), garis masa hidup ("tiada rumah = tidak bahagia").',
+                fal2Why: 'Menganggap hanya satu ukuran rigid membuktikan nilai atau kegagalan, sambil mengabaikan punca alternatif lain.',
+                fal2Script: '"Itu cuma satu ukuran sempit, bukan gambaran keseluruhan. Ada banyak cara sah lain tanpa perlu mengikut senarai semak anda."',
+                fal3Badge: 'Falasi #3', fal3Tag: 'Serangan Peribadi', fal3Title: 'Ad Hominem & Penafian Perasaan',
+                fal3Where: '<strong>Dilihat dalam:</strong> "Gurau sahaja / terlalu sensitif", alih tiang gol ("itu nasib sahaja").',
+                fal3Why: 'Menyerang kematangan emosi atau sifat peribadi anda untuk mengelak tanggungjawab dan mengetepikan sempadan anda.',
+                fal3Script: '"Melabel saya sensitif tidak menjawab isu komen tersebut. Mari fokus kepada tingkah laku dan kekalkan perbualan yang hormat."',
+                copyBtn: 'Salin Skrip',
+                toastCopied: 'Skrip strategi balas telah disalin!',
+                footerText: 'Arahan Kreatif & Seni Bina Visual untuk <strong class="text-slate-400">Perangkap Logik & Maruah</strong>'
+            },
+            tw: {
+                heroBadge: '互動式資訊圖表與反制策略指南',
+                heroTitle1: '',
+                heroTitle2: '邏輯與尊嚴',
+                heroTitle3: '陷阱',
+                heroDesc: '針對被武器化的<strong class="text-slate-200">必要條件</strong>與<strong class="text-slate-200">充分條件</strong>的視覺化防禦指南。了解攻擊者如何扭曲形式邏輯，將其化為貶低人格的標籤——以及如何即時拆解這個陷阱。',
+                ctaVisual: '探索視覺圖解',
+                ctaScripts: '直接前往防禦腳本',
+                sec1Title: '1. 兩個環環相扣的階段',
+                sec1Desc: '每一場貶低尊嚴的攻擊都在兩個心理層面上運作。只要打破其中一層，就能瓦解整個陷阱。',
+                stage1Badge: '階段 01',
+                stage1Title: '邏輯陷阱',
+                stage1Desc: '攻擊者抓取單一、孤立的行為、疏失或處境，運用錯誤的歸納法，對你的整體人格建構出絕對且僵化的規則。',
+                stage1Box: '「只要你在 [任務 X] 失敗一次 → 你就是 [全盤標籤 Y]。」',
+                stage2Badge: '階段 02',
+                stage2Title: '尊嚴陷阱',
+                stage2Desc: '攻擊者誘使你依照他們的規則去辯駁錯誤的前提。當你試圖用他們的任意標準來為自己辯護時，等於默認了你的人格尊嚴是<strong>有條件的</strong>。',
+                stage2Box: '防禦核心：將自我價值與單次表現脫鉤，拒絕接受對方的前提。',
+                sec2Title: '2. 視覺化邏輯拆解',
+                sec2Desc: '切換檢視兩種最常見的邏輯武器，了解原本適用於數學的規則，套用在人身上時是如何產生謬誤的。',
+                btnSufficient: '虛假充分條件',
+                btnNecessary: '捏造必要條件',
+                suffBadge: '武器類型 A',
+                suffTitle: '虛假充分條件',
+                suffSub: '(肯定後件謬誤)',
+                suffDesc: '將單一孤立的事件或失誤（<strong>A</strong>），視為<em>自動保證</em>某種永久且全面的人格缺陷（<strong>B</strong>），完全抹除情境與外在因素。',
+                attackLabel: '攻擊說法',
+                realityLabel: '現實檢視',
+                suffAttack: '「你這次錯過了截止日期，所以你根本是個完全不可靠的人。」',
+                suffReality: '錯過期限可能是因為需求變更、生病、溝通不清或單次疏失。單一數據點<strong>絕對不足以</strong>證明一個人的永久特質。',
+                diagTitleA: '邏輯結構圖',
+                suffNodeALabel: '事件 (A)',
+                suffNodeAText: '單次孤立的失誤',
+                suffLeap: '無效的推論跳躍',
+                suffNodeBLabel: '強加的結論 (B)',
+                suffNodeBText: '「你不可靠／毫無價值」',
+                suffCounter: '反制：強制將討論範圍縮小回事件 (A) 本身。',
+                necBadge: '武器類型 B',
+                necTitle: '捏造必要條件',
+                necSub: '(把關尊嚴)',
+                necDesc: '攻擊者自行發明一個任意且往往難以達成的標準（<strong>X</strong>），並宣稱你必須先達到 <strong>X</strong>，才配享有基本的尊重、信任或尊嚴（<strong>Y</strong>）。',
+                necAttack: '「如果你真的夠用心／夠聰明，就不需要問問題或設立界線。」',
+                necReality: '提問與設立界線是專業與心理健康的表現。基本的尊重是<strong>無條件的</strong>，不該被設下任意的過路費。',
+                diagTitleB: '把關結構圖',
+                necNodeXLabel: '任意要求 (X)',
+                necNodeXText: '「不能設界線／不能發問」',
+                necGate: '虛假守門員',
+                necNodeYLabel: '被挾持的權利 (Y)',
+                necNodeYText: '基本的尊重與肯定',
+                necCounter: '反制：拒絕支付虛假的過路費，立即重設界線。',
+                sec3Title: '3. 戰術反制策略清單',
+                sec3Desc: '點擊任何一張腳本卡片即可一鍵複製，方便在現實對話或影片腳本中使用。',
+                m5Script: '"我不認同你對我的這種描述，也不打算辯論我的個人價值。等你準備好討論真正的問題時再告訴我。"',
+                holBadge: '年節聚會防身指南',
+                sec4Title: '4. 過年親友最常用的 3 大邏輯攻擊',
+                sec4Desc: '在年節聚會上，長輩或親友常把任意的人生時程與絕對順從，當成獲得愛與尊重的必要條件。',
+                f1Badge: '案例 01', f1Tag: '虛假必要條件', f1Title: '人生進度條把關者',
+                f1Attack: '「怎麼還沒結婚／薪水還不夠／還沒買房？這樣怎麼算幸福或成功？」',
+                f1Why: '把特定世俗里程碑（結婚、高薪、買房）當成幸福人生的唯一條件，忽略每個人不同的節奏與滿足感。',
+                f1Script: '「每個人的步調跟對好生活的定義都不同，我很喜歡自己現在的狀態——倒是您最近身體跟生活都還好嗎？」',
+                f2Badge: '案例 02', f2Tag: '虛假充分條件', f2Title: '情勒式孝順／家族忠誠',
+                f2Attack: '「如果你設立界線或頂嘴，就是不孝、自私、根本不在乎這個家。」',
+                f2Why: '把健康的個人界線直接等同於「不愛家人」或「不知感恩」，將正常的自我保護扭曲為道德缺陷。',
+                f2Script: '「關心家人不代表我不能有自己的界線。我一樣愛大家，但我還是會選擇用適合我的方式來處理這件事。」',
+                f3Badge: '案例 03', f3Tag: '否定感受與貼標籤', f3Title: '「只是開玩笑」的消音術',
+                f3Attack: '「大家只是開開玩笑而已！幹嘛這麼玻璃心，害過年氣氛變僵。」',
+                f3Why: '把你的情緒反應當成否定對方失禮言論的充分理由，並將破壞氣氛的責任推卸給你。',
+                f3Script: '「我也很喜歡開玩笑，只要不是拿我來當箭靶。我們讓聚會保持輕鬆、彼此尊重，大家都開心。」',
+                falBadge: '跨案例核心分析',
+                sec5Title: '5. 貫穿所有案例的 3 大謬誤攻擊',
+                sec5Desc: '不論是在職場會議室還是過年飯桌上，本指南中的所有陷阱都離不開這三個核心邏輯謬誤。',
+                fal1Badge: '謬誤 #1', fal1Tag: '過度推論', fal1Title: '以偏概全與貼標籤',
+                fal1Where: '<strong>常見於：</strong> 錯過期限（「你不可靠」）、設立界線（「你不孝／自私」）。',
+                fal1Why: '僅憑單一孤立的事件或反應，就推論出對你整體人格的永久、絕對定論。',
+                fal1Script: '「單一事件不能定義我是什麼樣的人。我們可以討論這件具體的事，但不需要用籠統的標籤。」',
+                fal2Badge: '謬誤 #2', fal2Tag: '僵化條件', fal2Title: '肯定後件（虛假因果）',
+                fal2Where: '<strong>常見於：</strong> 提問（「你沒能力」）、人生進度（「沒買房＝不幸福」）。',
+                fal2Why: '假設只有單一僵化的指標能證明價值或失敗，忽略其他所有合理的脈絡與人生選擇。',
+                fal2Script: '「這只是其中一個狹隘的標準，不是全部。有很多合理的方式，不需要完全照著你的清單走。」',
+                fal3Badge: '謬誤 #3', fal3Tag: '人身攻擊', fal3Title: '訴諸人身與否定感受',
+                fal3Where: '<strong>常見於：</strong> 「只是開玩笑／玻璃心」、移動球門（「那只是運氣好」）。',
+                fal3Why: '攻擊你的情緒成熟度或個人特質，藉此逃避責任並否定你設立界線的正當性。',
+                fal3Script: '「說我玻璃心並不會解決你剛剛失禮的話。我們還是聚焦在行為本身，保持彼此尊重的對話吧。」',
+                copyBtn: '複製腳本',
+                toastCopied: '反制策略腳本已複製！',
+                footerText: '<strong class="text-slate-400">邏輯與尊嚴陷阱</strong> 視覺架構與創意指導'
+            }
+        };
+
+        /**
+         * Switch UI language between English ('en'), Bahasa Malaysia ('bm'), and Taiwanese Mandarin ('tw').
+         */
+        function setLanguage(lang) {
+            currentLang = lang;
+            const activeClass = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500 text-slate-950';
+            const inactiveClass = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white';
+
+            document.getElementById('lang-en').className = lang === 'en' ? activeClass : inactiveClass;
+            document.getElementById('lang-bm').className = lang === 'bm' ? activeClass : inactiveClass;
+            document.getElementById('lang-tw').className = lang === 'tw' ? activeClass : inactiveClass;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key] !== undefined) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+        }
+
+        /**
+         * Switch between the False Sufficient Condition and Fabricated Necessary Condition visual diagrams.
+         * @param {string} type - 'sufficient' or 'necessary'
+         */
+        function switchDiagram(type) {
+            const btnSufficient = document.getElementById('btn-sufficient');
+            const btnNecessary = document.getElementById('btn-necessary');
+            const diagSufficient = document.getElementById('diagram-sufficient');
+            const diagNecessary = document.getElementById('diagram-necessary');
+
+            if (type === 'sufficient') {
+                diagSufficient.classList.remove('hidden');
+                diagNecessary.classList.add('hidden');
+
+                btnSufficient.className = 'tab-active px-6 py-2.5 rounded-xl font-semibold text-sm border border-slate-700 transition-all';
+                btnNecessary.className = 'bg-slate-800 text-slate-300 hover:text-white px-6 py-2.5 rounded-xl font-semibold text-sm border border-slate-700 transition-all';
+            } else {
+                diagNecessary.classList.remove('hidden');
+                diagSufficient.classList.add('hidden');
+
+                btnNecessary.className = 'tab-active px-6 py-2.5 rounded-xl font-semibold text-sm border border-slate-700 transition-all';
+                btnSufficient.className = 'bg-slate-800 text-slate-300 hover:text-white px-6 py-2.5 rounded-xl font-semibold text-sm border border-slate-700 transition-all';
+            }
+        }
+
+        /**
+         * Copy script text for the active language to clipboard using a safe fallback.
+         * @param {string} scriptKey - The i18n key of the script to copy.
+         */
+        function copyScript(scriptKey) {
+            const rawText = i18n[currentLang][scriptKey] || '';
+            const textToCopy = rawText.replace(/^"|"$/g, '');
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(i18n[currentLang].toastCopied);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Display a temporary toast notification.
+         * @param {string} msg - Message to display
+         */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            toast.classList.add('translate-x-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0', 'opacity-100');
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
